@@ -3,20 +3,20 @@
   <head>
     <title>{% block title %}Python DemoApp{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="/static/css/main.css" rel="stylesheet" />
     <link href="/static/img/favicon.ico" rel="icon" />
     <link
       rel="stylesheet"
-      href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/united/bootstrap.min.css"
-      integrity="sha384-JW3PJkbqVWtBhuV/gsuyVVt3m/ecRJjwXC3gCXlTzZZV+zIEEl6AnryAriT7GWYm"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z"
       crossorigin="anonymous"
     />
+    <link href="/static/css/main.css" rel="stylesheet" />
   </head>
 
   <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
       <a class="navbar-brand logotext" href="/">
-        <img src="static/img/python.svg" width="37" height="40" />
+        <img src="static/img/python.svg" />
         &nbsp; Python Demo
       </a>
 
@@ -63,6 +63,6 @@
     ></script>
 
     <div class="container body-content">{% block content %}{% endblock %}</div>
-    <span style="float: right">v1.4.2 [Ben Coleman, 2018-2021] &nbsp;&nbsp;&nbsp;</span>
+    <footer class="version-footer">v1.4.2 [Ben Coleman, 2018-2021] &nbsp;&nbsp;&nbsp;</footer>
   </body>
 </html>

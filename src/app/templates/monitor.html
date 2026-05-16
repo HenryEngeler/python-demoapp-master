@@ -8,13 +8,12 @@
   google.charts.setOnLoadCallback(initCharts)
 </script>
 
-<body>
-  <span style="float: right">
+  <div class="monitor-controls">
     Refresh Rate: <span id="refrate"></span> secs<input id="refslider" type="range" min="2" max="15" />
-  </span>
+  </div>
   <br />
   <h2>👓 Running Processes (<span id="proc_count"></span>)</h2>
-  <div style="height: 200px; overflow: scroll">
+  <div class="process-scroll">
     <table class="sortable">
       <thead>
         <tr>
@@ -35,6 +34,5 @@
   <div id="chart1" class="gauges"></div>
   <div id="chart2" class="gauges"></div>
   <div id="chart3" class="gauges"></div>
-</body>
 
 {% endblock %}

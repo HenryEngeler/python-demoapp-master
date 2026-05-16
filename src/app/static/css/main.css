@@ -1,42 +1,215 @@
+:root {
+    --ctp-rosewater: #f2d5cf;
+    --ctp-flamingo:  #eebebe;
+    --ctp-pink:      #f4b8e4;
+    --ctp-mauve:     #ca9ee6;
+    --ctp-red:       #e78284;
+    --ctp-maroon:    #ea999c;
+    --ctp-peach:     #ef9f76;
+    --ctp-yellow:    #e5c890;
+    --ctp-green:     #a6d189;
+    --ctp-teal:      #81c8be;
+    --ctp-sky:       #99d1db;
+    --ctp-sapphire:  #85c1dc;
+    --ctp-blue:      #8caaee;
+    --ctp-lavender:  #babbf1;
+    --ctp-text:      #c6d0f5;
+    --ctp-subtext1:  #b5bfe2;
+    --ctp-subtext0:  #a5adce;
+    --ctp-overlay2:  #949cbb;
+    --ctp-overlay1:  #838ba7;
+    --ctp-overlay0:  #737994;
+    --ctp-surface2:  #626880;
+    --ctp-surface1:  #51576d;
+    --ctp-surface0:  #414559;
+    --ctp-base:      #303446;
+    --ctp-mantle:    #292c3c;
+    --ctp-crust:     #232634;
+
+    /* ── Spacing Scale (modular 1.5, base 0.25rem) ── */
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs:  0.75rem;
+    --space-sm:  1rem;
+    --space-md:  1.5rem;
+    --space-lg:  2rem;
+    --space-xl:  3rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+
+    /* ── Fluid Typography Scale (Major Third 1.25, 320px→1240px) ── */
+    --fs--2: clamp(0.694rem, 0.625rem + 0.25vw, 0.833rem);
+    --fs--1: clamp(0.833rem, 0.75rem + 0.3vw,  1rem);
+    --fs-0:  clamp(1rem,     0.9rem + 0.35vw,  1.2rem);
+    --fs-1:  clamp(1.2rem,   1.08rem + 0.4vw,  1.44rem);
+    --fs-2:  clamp(1.44rem,  1.296rem + 0.5vw, 1.728rem);
+    --fs-3:  clamp(1.728rem, 1.555rem + 0.6vw, 2.074rem);
+    --fs-4:  clamp(2.074rem, 1.867rem + 0.7vw, 2.488rem);
+    --fs-5:  clamp(2.488rem, 2.239rem + 0.8vw, 2.986rem);
+
+    /* ── Grid & Layout ── */
+    --grid-min-col: 280px;
+
+    /* ── Breakpoints (reference only, use sparingly) ── */
+    --bp-sm: 640px;
+}
+
+body {
+    background-color: var(--ctp-base);
+    color: var(--ctp-text);
+    font-size: var(--fs-0);
+    line-height: 1.6;
+}
 
 h1 {
-   padding-top: 1rem;
+   font-size: var(--fs-5);
+   line-height: 1.25;
+   margin-block-end: var(--space-md);
+   padding-block-start: var(--space-sm);
+}
+
+h2 {
+    font-size: var(--fs-4);
+    line-height: 1.25;
+    margin-block-end: var(--space-sm);
+}
+
+h3 {
+    font-size: var(--fs-3);
+    line-height: 1.25;
+}
+
+h4 {
+    font-size: var(--fs-2);
+    line-height: 1.25;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.body-content {
+    padding-block: var(--space-md);
+}
+
+.process-scroll {
+    height: clamp(10rem, 20vh, 15rem);
+    overflow-y: auto;
+}
+
+.monitor-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-sm);
+}
+
+.version-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs--1);
+    color: var(--ctp-subtext0);
+}
+
+.btn {
+    min-height: 2.75rem;
+    padding-inline: var(--space-sm);
+    display: inline-flex;
+    align-items: center;
+}
+
+.info-table {
+    font-size: var(--fs-1);
+    width: 100%;
 }
 
 .logotext  {
-    font-size: 1.5em !important;
+    font-size: var(--fs-2) !important;
 }
 .jumbotron {
-    padding: 2rem !important;
+    padding: var(--space-lg) !important;
+    background-color: var(--ctp-surface0) !important;
+    color: var(--ctp-text) !important;
 }
 .gauges {
     width: 100%; 
-    height: 25vw; 
+    height: clamp(12rem, 25vw, 28rem); 
     margin: 0 auto;
 }
 
 /* Sortable tables */
 table.sortable th {
-    background-color: #eeeeee;
-    color:#666666;
+    background-color: var(--ctp-surface1);
+    color: var(--ctp-subtext0);
     font-weight: bold;
     cursor: pointer;
-    padding: 10px;
+    padding: var(--space-xs);
 }
 
 td {
-    padding-right: 50px !important;
-    font-size: 18px;
-    border-bottom: 1px solid #dddddd;
+    padding-inline-end: var(--space-xl) !important;
+    font-size: var(--fs-1);
+    border-bottom: 1px solid var(--ctp-overlay1);
     cursor: default;
+    color: var(--ctp-text);
 }
 
 .icon {
-    width: 40px;
+    width: var(--space-lg);
+    height: auto;
 }
 
 .dimmed-box {
-    background-color: rgba(0,0,0,0.2);
-    padding: 1rem;
-    border-radius: 0.3rem;
+    background-color: var(--ctp-surface0);
+    padding: var(--space-sm);
+    border-radius: var(--space-3xs);
+}
+
+/* Bootstrap Color Overrides */
+.navbar.bg-primary {
+    background-color: var(--ctp-mantle) !important;
+    border-bottom: 1px solid var(--ctp-surface1);
+}
+.navbar-brand {
+    color: var(--ctp-lavender) !important;
+}
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+.btn-success {
+    background-color: var(--ctp-green) !important;
+    border-color: var(--ctp-green) !important;
+    color: var(--ctp-crust) !important;
+}
+.btn-success:hover {
+    background-color: var(--ctp-teal) !important;
+    border-color: var(--ctp-teal) !important;
+}
+.btn-info {
+    background-color: var(--ctp-blue) !important;
+    border-color: var(--ctp-blue) !important;
+    color: var(--ctp-crust) !important;
+}
+.btn-info:hover {
+    background-color: var(--ctp-sapphire) !important;
+    border-color: var(--ctp-sapphire) !important;
+}
+.table {
+    color: var(--ctp-text) !important;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--ctp-surface0) !important;
+}
+.table-hover tbody tr:hover {
+    background-color: var(--ctp-surface1) !important;
+    color: var(--ctp-text) !important;
+}
+a {
+    color: var(--ctp-blue);
+}
+a:hover {
+    color: var(--ctp-lavender);
 }
