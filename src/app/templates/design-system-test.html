@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God-Level CSS Design System – Test Harness</title>
+  <link href="/static/css/main.css" rel="stylesheet" />
+  <style>
+    /* Test harness specific styles */
+    .test-section {
+      margin-block: var(--space-3xl);
+      padding: var(--space-lg);
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .test-section h2 {
+      margin-block-start: 0;
+      color: var(--color-accent);
+    }
+
+    .grid-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+
+    .grid-item {
+      background: var(--color-bg-accent);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: var(--fs--1);
+      color: var(--color-fg-muted);
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+    }
+
+    .color-swatch {
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: var(--fs--2);
+      font-weight: 600;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .scale-example {
+      margin-block: var(--space-md);
+      padding: var(--space-md);
+      background: var(--color-bg-accent);
+      border-radius: var(--radius-md);
+      font-family: monospace;
+      font-size: var(--fs--2);
+    }
+
+    .rhythm-grid {
+      position: relative;
+      background: 
+        linear-gradient(
+          to bottom,
+          var(--color-border) 1px,
+          transparent 1px
+        );
+      background-size: 100% var(--base-unit);
+      padding: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+
+    .rhythm-grid p {
+      background: var(--color-bg);
+      margin-block-end: var(--space-md);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .test-section {
+        border-style: solid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- NAVIGATION -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand">
+        🎨 Design System
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="container body-content">
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- HERO SECTION -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <div class="jumbotron">
+      <h1>God‑Level Responsive CSS Design System</h1>
+      <p class="lead">
+        Mathematically perfect scales, fluid typography, harmonious proportions, and extreme maintainability.
+        Test harness demonstrating all components and responsive behavior.
+      </p>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- TYPOGRAPHY SCALE TEST -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📝 Typography Scale (Major Third 1.25)</h2>
+      <p>Modular scale generates harmonious font sizes via <code>clamp()</code>. Fluid from 320px → 2560px.</p>
+
+      <div style="margin-block-start: var(--space-lg);">
+        <div style="font-size: var(--fs--2); margin-block-end: var(--space-xs);">
+          <code>--fs--2</code>: Small captions & secondary text (clamp(0.625rem, 0.55rem + 0.25vw, 0.833rem))
+        </div>
+
+        <div style="font-size: var(--fs--1); margin-block-end: var(--space-xs);">
+          <code>--fs--1</code>: Secondary text (clamp(0.833rem, 0.75rem + 0.3vw, 1rem))
+        </div>
+
+        <div style="font-size: var(--fs-0); margin-block-end: var(--space-xs);">
+          <code>--fs-0</code>: Body text base (clamp(1rem, 0.9rem + 0.35vw, 1.2rem))
+        </div>
+
+        <div style="font-size: var(--fs-1); margin-block-end: var(--space-xs);">
+          <code>--fs-1</code>: Lead & emphasis (clamp(1.2rem, 1.08rem + 0.4vw, 1.44rem))
+        </div>
+
+        <div style="font-size: var(--fs-2); margin-block-end: var(--space-xs);">
+          <code>--fs-2</code>: Subheadings h4 (clamp(1.44rem, 1.296rem + 0.5vw, 1.728rem))
+        </div>
+
+        <div style="font-size: var(--fs-3); margin-block-end: var(--space-xs);">
+          <code>--fs-3</code>: Headings h3 (clamp(1.728rem, 1.555rem + 0.6vw, 2.074rem))
+        </div>
+
+        <div style="font-size: var(--fs-4); margin-block-end: var(--space-xs);">
+          <code>--fs-4</code>: Headings h2 (clamp(2.074rem, 1.867rem + 0.7vw, 2.488rem))
+        </div>
+
+        <div style="font-size: var(--fs-5);">
+          <code>--fs-5</code>: Headings h1 (clamp(2.488rem, 2.239rem + 0.8vw, 2.986rem))
+        </div>
+      </div>
+
+      <hr style="margin: var(--space-lg) 0;" />
+
+      <h3>All Heading Levels</h3>
+      <h1>Heading Level 1 (h1) – 2.986rem max</h1>
+      <h2>Heading Level 2 (h2) – 2.488rem max</h2>
+      <h3>Heading Level 3 (h3) – 2.074rem max</h3>
+      <h4>Heading Level 4 (h4) – 1.728rem max</h4>
+      <h5>Heading Level 5 (h5) – 1.44rem max</h5>
+      <h6>Heading Level 6 (h6) – 1.2rem max</h6>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- SPACING SCALE TEST -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📐 Spacing Scale (Modular × 1.5)</h2>
+      <p>All margins, padding, gaps derive from <code>--base-unit: 0.25rem</code>.</p>
+
+      <div class="grid-showcase">
+        <div class="grid-item" style="height: calc(var(--space-3xs) * 4); background: var(--ctp-green);">
+          <code>--space-3xs</code><br />0.25rem
+        </div>
+        <div class="grid-item" style="height: calc(var(--space-2xs) * 4); background: var(--ctp-teal);">
+          <code>--space-2xs</code><br />0.5rem
+        </div>
+        <div class="grid-item" style="height: calc(var(--space-xs) * 4); background: var(--ctp-sky);">
+          <code>--space-xs</code><br />0.75rem
+        </div>
+        <div class="grid-item" style="height: calc(var(--space-sm) * 4); background: var(--ctp-blue);">
+          <code>--space-sm</code><br />1rem
+        </div>
+        <div class="grid-item" style="height: calc(var(--space-md) * 4); background: var(--ctp-sapphire);">
+          <code>--space-md</code><br />1.5rem
+        </div>
+        <div class="grid-item" style="height: calc(var(--space-lg) * 4); background: var(--ctp-lavender);">
+          <code>--space-lg</code><br />2rem
+        </div>
+      </div>
+
+      <p><strong>Fluid Spacing:</strong> Scales between mobile and desktop.</p>
+      <div style="padding: var(--space-fluid-sm); background: var(--color-bg-accent); border-radius: var(--radius-md); margin-block: var(--space-md);">
+        <code>--space-fluid-sm</code>: clamp(--space-sm, 1vw, --space-md)
+      </div>
+      <div style="padding: var(--space-fluid-lg); background: var(--color-bg-accent); border-radius: var(--radius-md);">
+        <code>--space-fluid-lg</code>: clamp(--space-lg, 3vw, --space-xl)
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- VERTICAL RHYTHM TEST -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📏 Vertical Rhythm (Base Grid = 0.25rem)</h2>
+      <p>All text baselines align to multiples of the base unit. Try measuring with browser DevTools!</p>
+
+      <div class="rhythm-grid">
+        <p>
+          This paragraph should align perfectly to the grid lines below. Each line of text is positioned at
+          multiples of the base unit (0.25rem = 4px). The line-height and margin create a predictable,
+          harmonious vertical rhythm.
+        </p>
+        <p>
+          Second paragraph. Margins collapse and align—no awkward spacing gaps. This creates a musical,
+          proportional layout that feels intentional and professional.
+        </p>
+      </div>
+
+      <small>Grid lines visible above; red lines represent 0.25rem increments</small>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- COLOR PALETTE -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>🎨 Color Palette (Catppuccin Latte)</h2>
+      <p>Accessible, harmonious colors with semantic aliases.</p>
+
+      <div class="color-grid">
+        <div class="color-swatch" style="background-color: var(--ctp-green);">Green</div>
+        <div class="color-swatch" style="background-color: var(--ctp-teal);">Teal</div>
+        <div class="color-swatch" style="background-color: var(--ctp-sky);">Sky</div>
+        <div class="color-swatch" style="background-color: var(--ctp-blue);">Blue</div>
+        <div class="color-swatch" style="background-color: var(--ctp-sapphire);">Sapphire</div>
+        <div class="color-swatch" style="background-color: var(--ctp-lavender);">Lavender</div>
+        <div class="color-swatch" style="background-color: var(--ctp-yellow);">Yellow</div>
+        <div class="color-swatch" style="background-color: var(--ctp-peach);">Peach</div>
+        <div class="color-swatch" style="background-color: var(--ctp-red);">Red</div>
+        <div class="color-swatch" style="background-color: var(--ctp-maroon);">Maroon</div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- BUTTONS -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>🔘 Buttons & Interactive Controls</h2>
+
+      <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; margin-block: var(--space-lg);">
+        <button class="btn">Default Button</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-info">Info</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-error">Error</button>
+        <button class="btn" disabled>Disabled</button>
+      </div>
+
+      <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+        <button class="btn btn-sm">Small</button>
+        <button class="btn">Medium (default)</button>
+        <button class="btn btn-lg">Large</button>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- CARDS & COMPONENTS -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>🃏 Cards & Component Containers</h2>
+
+      <div class="grid" style="margin-block: var(--space-lg);">
+        <div class="card">
+          <div class="card-header">
+            <h3 style="margin: 0;">Card with Header</h3>
+          </div>
+          <div class="card-body">
+            <p>This card demonstrates proper spacing hierarchy and shadow elevation.</p>
+          </div>
+          <div class="card-footer">
+            Footer text at small size
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-block-start: 0;">Simple Card</h3>
+          <p>Just content and padding, using the modular spacing scale throughout.</p>
+          <a href="#">Learn more →</a>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-block-start: 0;">Interactive Card</h3>
+          <p>Hover to see elevation and transform effects (respects prefers-reduced-motion).</p>
+          <button class="btn btn-sm btn-success">Take Action</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- TABLES -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📊 Tables</h2>
+
+      <table class="table-striped">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Scale Value</th>
+            <th>Calculation</th>
+            <th>Visual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--fs--2</code></td>
+            <td>0.625rem – 0.833rem</td>
+            <td>base × 1.25^-2</td>
+            <td><span style="font-size: var(--fs--2);">Sample</span></td>
+          </tr>
+          <tr>
+            <td><code>--fs-0</code></td>
+            <td>1rem – 1.2rem</td>
+            <td>base × 1.25^0</td>
+            <td><span style="font-size: var(--fs-0);">Sample</span></td>
+          </tr>
+          <tr>
+            <td><code>--fs-3</code></td>
+            <td>1.728rem – 2.074rem</td>
+            <td>base × 1.25^3</td>
+            <td><span style="font-size: var(--fs-3);">Sample</span></td>
+          </tr>
+          <tr>
+            <td><code>--fs-5</code></td>
+            <td>2.488rem – 2.986rem</td>
+            <td>base × 1.25^5</td>
+            <td><span style="font-size: var(--fs-5);">Sample</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- FORMS -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📝 Forms & Inputs</h2>
+
+      <div style="max-width: 500px; margin-block: var(--space-lg);">
+        <div style="margin-block-end: var(--space-md);">
+          <label for="input-text">Text Input:</label>
+          <input id="input-text" type="text" placeholder="Type something..." />
+        </div>
+
+        <div style="margin-block-end: var(--space-md);">
+          <label for="input-email">Email Input:</label>
+          <input id="input-email" type="email" placeholder="your@email.com" />
+        </div>
+
+        <div style="margin-block-end: var(--space-md);">
+          <label for="input-range">Range Slider:</label>
+          <input id="input-range" type="range" min="0" max="100" />
+        </div>
+
+        <div style="margin-block-end: var(--space-md);">
+          <label for="input-textarea">Textarea:</label>
+          <textarea id="input-textarea" placeholder="Multi-line content..."></textarea>
+        </div>
+
+        <div style="margin-block-end: var(--space-md);">
+          <label for="input-select">Select Dropdown:</label>
+          <select id="input-select">
+            <option>Option 1</option>
+            <option>Option 2</option>
+            <option>Option 3</option>
+          </select>
+        </div>
+
+        <button class="btn btn-success">Submit Form</button>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- RESPONSIVE GRID -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📱 Responsive Grid (Intrinsic Design)</h2>
+      <p>
+        Grid auto-fits to viewport without media queries. Resize your browser to see fluid behavior.
+        Minimum column: 280px; gaps scale via <code>clamp()</code>.
+      </p>
+
+      <div class="grid" style="margin-block-top: var(--space-lg);">
+        <div class="card">
+          <h4>Column 1</h4>
+          <p>Automatically reflows on small screens.</p>
+        </div>
+        <div class="card">
+          <h4>Column 2</h4>
+          <p>No hardcoded breakpoints needed.</p>
+        </div>
+        <div class="card">
+          <h4>Column 3</h4>
+          <p>Uses intrinsic responsive design.</p>
+        </div>
+        <div class="card">
+          <h4>Column 4</h4>
+          <p>Fluid and maintainable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- UTILITIES SHOWCASE -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>🛠 Utility Classes</h2>
+
+      <div style="margin-block: var(--space-lg);">
+        <div class="m-3" style="background: var(--color-bg-accent); padding: var(--space-md);">
+          <code>.m-3</code> – margin: var(--space-md)
+        </div>
+        <div class="p-5" style="background: var(--color-bg-accent); margin-block-start: var(--space-md);">
+          <code>.p-5</code> – padding: var(--space-xl)
+        </div>
+        <div style="background: var(--color-bg-accent); padding: var(--space-md); margin-block-start: var(--space-md);">
+          <span class="text-muted"><code>.text-muted</code> – Muted text color</span>
+        </div>
+        <div style="background: var(--color-bg-accent); padding: var(--space-md); margin-block-start: var(--space-md);">
+          <span class="text-error"><code>.text-error</code> – Error text color</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- PROSE EXAMPLE (LONG-FORM CONTENT) -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section">
+      <h2>📖 Long-Form Content Example</h2>
+
+      <p>
+        This paragraph uses <code>--line-height-prose: 1.75</code> for optimal readability in extended text.
+        Notice how vertical rhythm is maintained, with consistent spacing between elements.
+      </p>
+
+      <h3>Subsection with List</h3>
+
+      <p>Here's a bulleted list demonstrating proper spacing:</p>
+      <ul>
+        <li>First item with proper line-height for multi-line text</li>
+        <li>Second item – margins align to the spacing scale</li>
+        <li>Third item – no awkward gaps or collapsed margins</li>
+      </ul>
+
+      <h3>Blockquote Example</h3>
+
+      <blockquote>
+        <p>
+          "A well-designed system is not rigid. It breathes with the content, scales fluidly, and maintains
+          harmony across all viewport sizes."
+        </p>
+        <small>— Anonymous Designer</small>
+      </blockquote>
+
+      <p>
+        Back to body text. Notice how spacing above the blockquote, list, and heading all align proportionally.
+        This is vertical rhythm in action.
+      </p>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- ACCESSIBILITY NOTE -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <section class="test-section" style="background-color: var(--color-bg-accent); border-color: var(--color-accent);">
+      <h2>♿ Accessibility Features</h2>
+      <ul>
+        <li><strong>Reduced Motion:</strong> All animations disabled when <code>prefers-reduced-motion: reduce</code></li>
+        <li><strong>Focus Visible:</strong> Clear focus indicators for keyboard navigation</li>
+        <li><strong>High Contrast:</strong> Support for <code>prefers-contrast: more</code></li>
+        <li><strong>Color Scheme:</strong> Ready for dark mode via <code>prefers-color-scheme</code></li>
+        <li><strong>Semantic HTML:</strong> All heading levels properly hierarchical</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <footer class="version-footer">
+    🎨 God-Level Design System Test Harness – Created with mathematical precision
+  </footer>
+</body>
+</html>
